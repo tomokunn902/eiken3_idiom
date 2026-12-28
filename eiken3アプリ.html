@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>eiken3</title>
+  <style>
+    /* 全体設定 */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 20px 12px;
+
+  font-family: "Arial", sans-serif;
+
+  background: #eee9e5;
+  color: #514540;
+}
+
+/* アプリ全体 */
+.app {
+  max-width: 480px;
+  min-height: 90vh;
+
+  margin: 0 auto;
+  padding: 25px 20px;
+
+  background: #faf8f5;
+
+  border-radius: 25px;
+
+  box-shadow: 0 8px 30px rgba(80, 60, 50, 0.10);
+}
+
+/* ヘッダー */
+header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.sub-title {
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: #b58c91;
+}
+
+h1 {
+  font-size: 25px;
+  font-weight: 500;
+  letter-spacing: 1px;
+
+  color: #594944;
+}
+
+.description {
+  font-size: 12px;
+  color: #a69a94;
+  letter-spacing: 1px;
+}
+
+/* 熟語カード */
+.word-card {
+  padding: 25px 18px;
+
+  background: #f0e8e5;
+
+  border-radius: 20px;
+
+  text-align: center;
+}
+
+.label {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #a47c82;
+}
+
+/* 入力欄共通 */
+input {
+  width: 100%;
+  min-height: 48px;
+
+  padding: 12px;
+
+  border: 1px solid #e6ded8;
+  border-radius: 10px;
+
+  background: #fffefd;
+
+  font-size: 15px;
+  color: #594944;
+
+  outline: none;
+}
+
+input::placeholder {
+  color: #b9ada7;
+}
+
+/* 熟語表示 */
+#words-text {
+  height: 65px;
+
+  margin: 10px 0 20px;
+
+  text-align: center;
+
+  font-size: 23px;
+  font-weight: bold;
+
+  background: #fffdfb;
+  border: none;
+}
+
+/* ボタン共通 */
+button {
+  min-height: 46px;
+
+  border: none;
+  border-radius: 10px;
+
+  font-size: 13px;
+  font-weight: bold;
+
+  letter-spacing: 1px;
+
+  cursor: pointer;
+
+  transition: 0.2s;
+}
+
+button:active {
+  transform: scale(0.96);
+  opacity: 0.8;
+}
+
+/* NEXT */
+.next-btn {
+  width: 100%;
+
+  background: #b7838b;
+  color: white;
+}
+
+/* 例文エリア */
+.example-area {
+  margin-top: 30px;
+}
+
+h2 {
+  font-size: 16px;
+  font-weight: 500;
+
+  letter-spacing: 2px;
+
+  color: #806b64;
+
+  border-bottom: 1px solid #e8ded8;
+
+  padding-bottom: 10px;
+}
+
+/* 例文ボックス */
+.example-box {
+  margin-bottom: 15px;
+}
+
+.example-box button {
+  width: 100%;
+  margin-bottom: 7px;
+
+  background: #e8dce0;
+  color: #80636d;
+}
+
+.example-box input {
+  min-height: 55px;
+}
+
+/* 意味エリア */
+.translation-area {
+  margin-top: 30px;
+}
+
+#transBtn {
+  width: 100%;
+
+  background: #a7b3a0;
+  color: white;
+
+  margin-bottom: 10px;
+}
+
+#trans {
+  min-height: 55px;
+  background: #f1f2ed;
+}
+
+/* 消去ボタン */
+.clear-btn {
+  display: block;
+
+  width: 100%;
+  margin-top: 25px;
+
+  background: #d9d0ca;
+  color: #74645c;
+}
+
+/* フッター */
+footer {
+  text-align: center;
+  margin-top: 25px;
+
+  font-size: 11px;
+  letter-spacing: 2px;
+
+  color: #b5a7a0;
+}
+
+/* スマホ対応 */
+@media (max-width: 400px) {
+
+  body {
+    padding: 10px 8px;
+  }
+
+  .app {
+    padding: 20px 15px;
+  }
+
+  h1 {
+    font-size: 22px;
+  }
+
+  #words-text {
+    font-size: 20px;
+  }
+
+  input {
+    font-size: 14px;
+  }
+
+}
+  </style>
+</head>
+<body>
+  <div class="app">
+
+    <header>
+      <p class="sub-title">MY STUDY NOTE</p>
+      <h1>English Vocabulary</h1>
+      <p class="description">Let's improve your English.</p>
+    </header>
+
+    <main>
+
+      <!-- 熟語 -->
+      <section class="word-card">
+
+        <p class="label">TODAY'S WORD</p>
+
+        <input id="words-text"
+          placeholder="熟語が表示されます"
+          readonly>
+
+        <button id="nextBtn" class="next-btn">
+          NEXT →
+        </button>
+
+      </section>
+
+      <!-- 例文 -->
+      <section class="example-area">
+
+        <h2>Examples</h2>
+
+        <div class="example-box">
+          <button id="exa1Btn">EXAMPLE 01</button>
+          <input id="exa1" placeholder="例文１">
+        </div>
+
+        <div class="example-box">
+          <button id="exa2Btn">EXAMPLE 02</button>
+          <input id="exa2" placeholder="例文２">
+        </div>
+
+        <div class="example-box">
+          <button id="exa3Btn">EXAMPLE 03</button>
+          <input id="exa3" placeholder="例文３">
+        </div>
+
+      </section>
+
+      <!-- 意味 -->
+      <section class="translation-area">
+
+        <h2>Translation</h2>
+
+        <button id="transBtn">
+          日本語の意味を見る
+        </button>
+
+        <input id="trans" placeholder="意味が表示されます">
+
+      </section>
+
+      <!-- 消去 -->
+      <button id="dele" class="clear-btn">
+        CLEAR
+      </button>
+
+    </main>
+
+    <footer>
+      <p>Make your own progress.</p>
+    </footer>
+
+  </div>
+
+
+  <script src="./eiken3.js"></script>
+  <script>
+    // 次ボタンを押したとき
+    document.getElementById("nextBtn").addEventListener("click",eiken3);
+    // 例１ボタンを押したとき
+    document.getElementById("exa1Btn").addEventListener("click",function(){
+      if (!key) {
+        return;
+      }
+      document.getElementById("exa1").value = exa1;
+      // 発音する
+              const utterance = new SpeechSynthesisUtterance();
+              utterance.text = document.getElementById("exa1").value;
+              utterance.lang = "en-US";
+              utterance.rate = 0.8;
+              utterance.pitch = 1.0; 
+              speechSynthesis.speak(utterance);
+    })
+    // 例２ボタンを押したとき
+    document.getElementById("exa2Btn").addEventListener("click",function(){
+      if (!key) {
+        return;
+      }
+      document.getElementById("exa2").value = exa2;
+      // 発音する
+              const utterance = new SpeechSynthesisUtterance();
+              utterance.text = document.getElementById("exa2").value;
+              utterance.lang = "en-US";
+              utterance.rate = 0.8;
+              utterance.pitch = 1.0; 
+              speechSynthesis.speak(utterance);
+    })
+    // 例３ボタンを押したとき
+    document.getElementById("exa3Btn").addEventListener("click",function(){
+      if (!key) {
+        return;
+      }
+      document.getElementById("exa3").value = exa3;
+      // 発音する
+              const utterance = new SpeechSynthesisUtterance();
+              utterance.text = document.getElementById("exa3").value;
+              utterance.lang = "en-US";
+              utterance.rate = 0.8;
+              utterance.pitch = 1.0; 
+              speechSynthesis.speak(utterance);
+
+    })
+    // 意味ボタンを押したとき
+    document.getElementById("transBtn").addEventListener("click",function(){
+      if (!key) {
+        return;
+      }
+      document.getElementById("trans").value = trans;
+    })
+    document.getElementById("dele").addEventListener("click",function(){
+      document.getElementById("words-text").value = "";
+            document.getElementById("exa1").value = "";
+            document.getElementById("exa2").value = "";
+            document.getElementById("exa3").value = "";
+            document.getElementById("trans").value = "";
+    })
+  </script>
+</body>
+</html>
