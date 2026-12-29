@@ -16,7 +16,7 @@
         const getRequest = store.getAll();
         getRequest.onsuccess = function(event) {
           const request = event.target.result;
-          let currentIndex = Math.floor(Math.random()*((request.length + 1) - 0)) + 0;
+          let currentIndex = Math.floor(Math.random()*request.length);
 
           const keyRequest = store.get(currentIndex);
           keyRequest.onsuccess = function(event) {

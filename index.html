@@ -376,13 +376,24 @@ footer {
       }
       document.getElementById("trans").value = trans;
     })
+    // clearを押したとき
     document.getElementById("dele").addEventListener("click",function(){
+      // 表示を初期化
       document.getElementById("words-text").value = "";
             document.getElementById("exa1").value = "";
             document.getElementById("exa2").value = "";
             document.getElementById("exa3").value = "";
             document.getElementById("trans").value = "";
-    })
+
+            // データを初期化
+            key = null;
+            exa1 = "";
+            exa2 = "";
+            exa3 = "";
+            trans = "";
+
+            speechSynthesis.cancel();
+    });
   </script>
 </body>
 </html>
